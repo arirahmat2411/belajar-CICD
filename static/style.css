@@ -1,0 +1,88 @@
+/* Custom Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #f8f9fa;
+    color: #333333;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Efek Parallax untuk kesan dalam */
+    color: white;
+    padding: 150px 0;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    transition: transform 0.3s ease, shadow 0.3s ease;
+    border-radius: 15px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    /* Efek melayang saat kursor di atas kartu */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-title {
+    color: #0d6efd;
+    /* Warna biru Bootstrap */
+    font-weight: 600;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--industrial-gray) !important;
+    padding: 1.2rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--safety-orange) !important;
+    letter-spacing: 1px;
+}
+
+/* Footer */
+footer {
+    background-color: #1a1a1a !important;
+}
+
+/* Button Custom */
+.btn-primary {
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+/* Efek Zoom pada gambar Galeri */
+.card-img-top {
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.1);
+    /* Gambar membesar sedikit saat di-hover */
+}
+
+#berita {
+    border-top: 5px solid #0d6efd;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+}

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # Bagian Database
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: flask_db
+      POSTGRES_USER: arirahmat
+      POSTGRES_PASSWORD: kopi_hitam
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Bagian Aplikasi 
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

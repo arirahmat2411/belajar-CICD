@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Environments
+.env
+
+# Docker data (Jika ada folder database lokal)
+postgres_data/
+
+# Uploads (Opsional, jika kamu tidak ingin gambar tes masuk ke GitHub)
+static/uploads/*
+!static/uploads/.gitkeep
