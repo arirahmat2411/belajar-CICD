@@ -1,10 +1,25 @@
 import os
 import psycopg2
 from flask import Flask, render_template
+from flask import Flask, render_template, redirect, url_for, request, flash
 from dotenv import load_dotenv
+from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 
 load_dotenv()
 app = Flask(__name__)
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'kopi-hitam-pahit-banget')
+
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = 'login'
+
+class User(UserMixin):
+    def __init__(self, id):
+        self.id = id
+
+@login_manager.user_loader
+def load_user(user_id):
+    return User(user_id)
 
 def get_db_connection():
     # Pastikan variabel lingkungan sudah benar di file .env
@@ -69,25 +84,50 @@ def home():
     
     return render_template('index.html', services=services, updates=updates)
 
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        
+        # Validasi manual sederhana
+        if username == 'arirahmat' and password == 'kopi_hitam':
+            user = User(id='arirahmat')
+            login_user(user)
+            return redirect(url_for('test_input'))
+        else:
+            return "Login Gagal! Username atau Password salah."
+            
+    # Form login sederhana tanpa file HTML terpisah (untuk testing cepat)
+    return '''
+        <form method="post">
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+    '''
+
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('home'))
+
 # Route untuk test input
 @app.route('/test-input')
+@login_required  # <-- Tambahkan baris ini
 def test_input():
+    # ... isi kode Anda tetap sama ...
     try:
         conn = get_db_connection()
-        cur = conn.cursor()
-        cur.execute("""
-            INSERT INTO proyek (judul, tanggal, deskripsi, img_url) 
-            VALUES (%s, %s, %s, %s)
-        """, ('Proyek Uji Coba', 'April 2026', 'Data ini diinput dari aplikasi Flask!', 'https://via.placeholder.com/500'))
-        
-        conn.commit()
-        cur.close()
-        conn.close()
-        return "Berhasil input data dari App ke Database! Silakan cek halaman utama."
+        # ... kode input database ...
+        return f"Berhasil input data! Halo {current_user.id}. <a href='/logout'>Logout</a>"
     except Exception as e:
         return f"Gagal input: {str(e)}"
 
 if __name__ == '__main__':
     init_db()
     # Debug mode diaktifkan agar lebih mudah melihat error saat development
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5252, debug=True)

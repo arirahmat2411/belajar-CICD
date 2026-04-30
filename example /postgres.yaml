@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-db
+  labels:
+    app: database
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: database
+  template:
+    metadata:
+      labels:
+        app: database
+    spec:
+      containers:
+        - name: postgres-db
+          image: postgres:15
+          env:
+            - name: POSTGRES_DB
+              value: "flask_db"
+            - name: POSTGRES_USER
+              value: "arirahmat"
+            - name: POSTGRES_PASSWORD
+              value: "kopi_hitam"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-service # Ini akan jadi HOSTNAME database Anda
+spec:
+  selector:
+    app: database
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
